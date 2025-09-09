@@ -151,8 +151,8 @@ mod tests {
         // Send Single CCR
         let dict_ref = Arc::new(dict.clone());
         let mut ccr = DiameterMessage::new(
-            CommandCode::CreditControl,
-            ApplicationId::CreditControl,
+            CommandCode::CreditControl as u32,
+            ApplicationId::CreditControl as u32,
             flags::REQUEST,
             1123158611,
             3102381851,
@@ -180,8 +180,8 @@ mod tests {
         for _ in 0..n {
             let seq_num = client.get_next_seq_num();
             let mut ccr = DiameterMessage::new(
-                CommandCode::CreditControl,
-                ApplicationId::CreditControl,
+                CommandCode::CreditControl as u32,
+                ApplicationId::CreditControl as u32,
                 flags::REQUEST,
                 seq_num,
                 seq_num,

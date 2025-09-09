@@ -98,8 +98,8 @@ async fn main() {
 async fn send_cer(client: &mut DiameterClient, dict: Arc<Dictionary>) {
     let seq_num = client.get_next_seq_num();
     let mut cer = DiameterMessage::new(
-        CommandCode::CapabilitiesExchange,
-        ApplicationId::Common,
+        CommandCode::CapabilitiesExchange as u32,
+        ApplicationId::Common as u32,
         flags::REQUEST,
         seq_num,
         seq_num,
@@ -127,8 +127,8 @@ async fn send_ccr_i(
 ) -> JoinHandle<String> {
     let seq_num = client.get_next_seq_num();
     let mut ccr = DiameterMessage::new(
-        CommandCode::CreditControl,
-        ApplicationId::CreditControl,
+        CommandCode::CreditControl as u32,
+        ApplicationId::CreditControl as u32,
         flags::REQUEST,
         seq_num,
         seq_num,
@@ -175,8 +175,8 @@ async fn send_ccr_t(
 ) -> JoinHandle<()> {
     let seq_num = client.get_next_seq_num();
     let mut ccr = DiameterMessage::new(
-        CommandCode::CreditControl,
-        ApplicationId::CreditControl,
+        CommandCode::CreditControl as u32,
+        ApplicationId::CreditControl as u32,
         flags::REQUEST,
         seq_num,
         seq_num,

@@ -71,8 +71,8 @@ async fn main() {
                         Arc::clone(&dict_ref2),
                     );
 
-                    match req.get_command_code() {
-                        CommandCode::CapabilitiesExchange => {
+                    match CommandCode::from_u32(req.get_command_code()) {
+                        Some(CommandCode::CapabilitiesExchange) => {
                             res.add_avp(264, None, M, Identity::new("host.example.com").into());
                             res.add_avp(296, None, M, Identity::new("realm.example.com").into());
                             res.add_avp(266, None, M, Unsigned32::new(35838).into());

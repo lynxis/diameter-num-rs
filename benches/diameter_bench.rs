@@ -128,8 +128,8 @@ fn test_data_2() -> &'static [u8] {
 
 fn cca_message(dict: Arc<Dictionary>) -> DiameterMessage {
     let mut message = DiameterMessage::new(
-        CommandCode::CreditControl,
-        ApplicationId::CreditControl,
+        CommandCode::CreditControl as u32,
+        ApplicationId::CreditControl as u32,
         flags::REQUEST | flags::PROXYABLE,
         1123158610,
         3102381851,

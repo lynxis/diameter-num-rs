@@ -71,13 +71,14 @@ pub struct DiameterHeader {
     version: u8,
     length: u32,
     flags: u8,
-    code: CommandCode,
-    application_id: ApplicationId,
+    code: u32,
+    application_id: u32,
     hop_by_hop_id: u32,
     end_to_end_id: u32,
 }
 
 /// Enumerates various command codes used in Diameter messages.
+#[repr(u32)]
 #[derive(Debug, Clone, Copy, PartialEq, FromPrimitive)]
 pub enum CommandCode {
     Error = 0,
@@ -95,7 +96,6 @@ pub enum CommandCode {
 }
 
 /// Enumerates the different application IDs that can be used in Diameter messages
-#[repr(u32)]
 #[derive(Debug, Clone, Copy, PartialEq, FromPrimitive)]
 pub enum ApplicationId {
     Common = 0,
@@ -110,8 +110,8 @@ impl DiameterMessage {
     /// Constructs a new `DiameterMessage` with the specified parameters.
     /// Initializes the header with given values and an empty list of AVPs.
     pub fn new(
-        code: CommandCode,
-        application_id: ApplicationId,
+        code: u32,
+        application_id: u32,
         flags: u8,
         hop_by_hop_id: u32,
         end_to_end_id: u32,
@@ -166,12 +166,12 @@ impl DiameterMessage {
     }
 
     /// Retrieves the command code from the message header.
-    pub fn get_command_code(&self) -> CommandCode {
+    pub fn get_command_code(&self) -> u32 {
         self.header.code
     }
 
     /// Retrieves the application ID from the message header.
-    pub fn get_application_id(&self) -> ApplicationId {
+    pub fn get_application_id(&self) -> u32 {
         self.header.application_id
     }
 
@@ -267,13 +267,6 @@ impl DiameterHeader {
         let application_id = u32::from_be_bytes([b[8], b[9], b[10], b[11]]);
         let hop_by_hop_id = u32::from_be_bytes([b[12], b[13], b[14], b[15]]);
         let end_to_end_id = u32::from_be_bytes([b[16], b[17], b[18], b[19]]);
-
-        let code = CommandCode::from_u32(code)
-            .ok_or_else(|| Error::DecodeError(format!("unknown command code: {}", code).into()))?;
-
-        let application_id = ApplicationId::from_u32(application_id).ok_or_else(|| {
-            Error::DecodeError(format!("unknown application id: {}", application_id).into())
-        })?;
 
         Ok(DiameterHeader {
             version,
@@ -425,8 +418,8 @@ mod tests {
         assert_eq!(header.version, 1);
         assert_eq!(header.length, 20);
         assert_eq!(header.flags, flags::REQUEST);
-        assert_eq!(header.code, CommandCode::CreditControl);
-        assert_eq!(header.application_id, ApplicationId::CreditControl);
+        assert_eq!(header.code, CommandCode::CreditControl as u32);
+        assert_eq!(header.application_id, ApplicationId::CreditControl as u32);
         assert_eq!(header.hop_by_hop_id, 3);
         assert_eq!(header.end_to_end_id, 4);
 
@@ -497,8 +490,8 @@ mod tests {
         let dict = Arc::new(dict);
 
         let mut message = DiameterMessage::new(
-            CommandCode::CreditControl,
-            ApplicationId::CreditControl,
+            CommandCode::CreditControl as u32,
+            ApplicationId::CreditControl as u32,
             flags::REQUEST | flags::PROXYABLE,
             1123158610,
             3102381851,
@@ -555,8 +548,8 @@ mod tests {
         let dict = Arc::new(dict);
 
         let mut message = DiameterMessage::new(
-            CommandCode::CreditControl,
-            ApplicationId::CreditControl,
+            CommandCode::CreditControl as u32,
+            ApplicationId::CreditControl as u32,
             flags::REQUEST,
             1234,
             5678,
