@@ -1,4 +1,9 @@
-# Diameter
+# diameter-num-rs
+
+This is a modified version of [diamter-rs](https://github.com/lwlee2608/diameter-rs).
+Remove the need to define enums for CommandCode and ApplicationId.
+
+# diameter-rs
 
 Rust Implementation of the Diameter Protocol.
 
